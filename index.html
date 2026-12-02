@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진리발표 · 성구 암송</title>
+<style>
+:root{--bg:#000;--ink:#fff;--mut:#7d7d7d;--line:#2a2a2a;--blue:#1f5fae;--lb:#8fb0ff;--mar:#7b2f36;--ok:#5fcf9b;--no:#ff9477;--sf:#141414;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));line-height:1.6}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lb);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px}
+.top .r{display:flex;gap:26px}
+svg{display:block}
+.dia{position:relative;background:#f4f1f1;height:auto}
+.dia .pin,.dia .exp{position:absolute;top:14px;width:46px;height:46px;border-radius:10px;display:grid;place-items:center}
+.dia .pin{left:14px;background:#fff}
+.dia .exp{right:14px;background:#d6d6d6}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:30px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:18px 0 14px;font-size:1.3rem;color:var(--mut);border-bottom:4px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:#fff;font-weight:600;border-color:#fff}
+.pane{padding:22px 20px}
+h2{font-size:1.65rem;margin:6px 0 26px;line-height:1.35}
+h3{font-size:1.5rem;margin:28px 0 14px}
+.body{font-size:1.28rem;line-height:2.1;color:#f0f0f0}
+.verse{border-left:5px solid #7b7b7b;padding:2px 0 2px 20px;margin-bottom:26px}
+.verse small{display:block;color:#a8a8a8;font-size:1.05rem}
+.verse p{margin:4px 0 0;font-size:1.25rem;line-height:1.95}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:9}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);font-size:1.02rem}
+.nav .on{color:#fff;font-weight:600}
+.fab{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom,0px));right:max(18px,calc(50% - 242px));display:flex;gap:12px;z-index:8}
+.fab span{width:58px;height:58px;border-radius:50%;background:#f3f3f3;color:#111;display:grid;place-items:center;font-weight:700;box-shadow:0 2px 8px #0008}
+.sub{display:flex;gap:8px;margin-bottom:14px}
+.chip{border:1px solid #444;border-radius:999px;padding:8px 16px;font-size:1.02rem;color:#ddd}
+.chip.on{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.cnt{margin-left:auto;color:var(--mut);font-size:.98rem}
+.bar{height:5px;background:#2a2a2a;border-radius:3px;margin-bottom:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.card{position:relative;width:100%;transform-style:preserve-3d;transition:transform .45s;display:block;text-align:left;padding:0}
+.scene{perspective:1200px}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--sf);border:1px solid #333;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+.back{transform:rotateY(180deg);align-items:flex-start;text-align:left;justify-content:flex-start}
+.ref{font-size:2.4rem;font-weight:700;color:var(--lb)}
+.back .ref{font-size:1.15rem;margin-bottom:8px}
+.hint{font-size:.95rem;color:var(--mut);margin-top:12px}
+.txt{font-size:1.3rem;line-height:1.95;word-break:keep-all}
+.blank{background:#333;color:transparent;border-radius:4px;padding:0 2px;font:inherit}
+.blank.open{background:none;color:var(--lb);font-weight:600}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{border:1px solid #444;border-radius:12px;padding:13px;font-size:1.1rem;font-weight:600;text-align:center}
+.mv{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.mv .btn{font-weight:400;padding:10px 16px}
+.row{display:flex;gap:14px;width:100%;text-align:left;border:1px solid #2f2f2f;border-radius:12px;padding:14px;margin-bottom:10px;background:var(--sf)}
+.row b{min-width:5.4em;color:var(--lb)}
+.row span{color:#bbb;font-size:1.02rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.ok{color:var(--ok)}.no{color:var(--no)}
+.empty{text-align:center;padding:36px 0;color:#ccc;font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+<button aria-label="뒤로"><svg width="38" height="30" viewBox="0 0 38 30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 15H3M14 4 3 15l11 11"/></svg></button>
+<div class="r">
+<button aria-label="북마크"><svg width="30" height="38" viewBox="0 0 30 38" fill="#4f6df5" stroke="#4f6df5" stroke-width="2"><path d="M3 3h24v32l-12-9-12 9z"/><path d="M8 8h14v19l-7-5-7 5z" fill="#000" stroke="none"/></svg></button>
+<button aria-label="언어"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="7.5" ry="17"/><path d="M3 20h34M6 11h28M6 29h28"/></svg></button>
+<button aria-label="다운로드"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v21M11 17l9 9 9-9M5 27v7h30v-7"/></svg></button>
+</div></div>
+
+<div class="dia">
+<svg viewBox="0 0 1080 606" width="100%" role="img" aria-label="사람의 영혼과 죄 사함 도표" font-family="Noto Sans KR,Malgun Gothic,sans-serif">
+<defs><radialGradient id="g1" cx="25%" cy="75%" r="75%"><stop offset="0" stop-color="#f4f1f1"/><stop offset="1" stop-color="#e9e3e3"/></radialGradient>
+<marker id="a1" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0 0 12 6 0 12z" fill="#cf9aa2"/></marker>
+<marker id="a2" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0 0 12 6 0 12z" fill="#8f9bb5"/></marker></defs>
+<circle cx="-150" cy="760" r="600" fill="url(#g1)" opacity=".9"/>
+<circle cx="1000" cy="-120" r="530" fill="#ece6e6"/>
+<path d="M610 120C470 130 380 200 340 260" stroke="#d9b4b9" stroke-width="22" fill="none" marker-end="url(#a1)" opacity=".85"/>
+<path d="M395 335C500 335 580 290 620 220" stroke="#a9b2c6" stroke-width="22" fill="none" marker-end="url(#a2)" opacity=".85"/>
+<g text-anchor="middle" fill="#2c2c2c">
+<text x="451" y="140" font-size="22" font-weight="700" fill="#8a3a42">죄</text>
+<rect x="660" y="98" width="178" height="54" rx="11" fill="#1f5fae"/><text x="749" y="134" font-size="25" font-weight="600" fill="#fff">하늘(하나님)</text>
+<path d="M749 160v34m-9-10 9 10 9-10" stroke="#9aa5bd" stroke-width="3" fill="none"/>
+<text x="749" y="219" font-size="23" fill="#8a3a42">기쁨, 즐거움</text>
+<g font-size="23" text-anchor="start"><text x="860" y="124">솔로몬</text><text x="860" y="158">욥</text><text x="860" y="192">우리</text><text x="950" y="158">천사</text></g>
+<path d="M927 108q12 0 12 12v50q0 12-12 12" stroke="#888" fill="none" stroke-width="2"/>
+<text x="190" y="324" font-size="26">사람 = 흙 + 생기</text>
+<text x="190" y="352" font-size="19" fill="#555">(육체) (영혼)</text>
+<rect x="95" y="378" width="192" height="54" rx="11" fill="#7b2f36"/><text x="191" y="414" font-size="25" font-weight="600" fill="#fff">땅 = 영적 감옥</text>
+<path d="M191 440v34m-9-10 9 10 9-10" stroke="#c9959a" stroke-width="3" fill="none"/>
+<text x="191" y="500" font-size="23" fill="#8a3a42">고통, 괴로움</text>
+<text x="545" y="340" font-size="25" font-weight="700" fill="#1f5fae">죄 사함</text>
+<text x="545" y="372" font-size="21" fill="#1f5fae">(새 언약의 유월절)</text>
+<path d="M545 394v34m-9-10 9 10 9-10" stroke="#9aa5bd" stroke-width="3" fill="none"/>
+<text x="545" y="457" font-size="28" font-weight="700">하나님</text>
+<path d="M610 430l-20 17 20 17" stroke="#666" fill="none" stroke-width="2.4"/>
+<g text-anchor="start" font-size="26"><text x="625" y="438">예수님</text><text x="625" y="474" font-weight="700">안상홍님</text></g>
+</g></svg>
+<button class="pin" aria-label="고정"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"><path d="m18 4 8 8-4 1-4 5 1 4-3 3-5-5-7 8 8-7-5-5 3-3 4 1 5-4z"/></svg></button>
+<button class="exp" aria-label="전체 화면"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"><path d="M3 11V3h8M19 3h8v8M27 19v8h-8M11 27H3v-8"/></svg></button>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-t="exp" aria-selected="true">해설</button>
+<button class="tab" role="tab" data-t="sum" aria-selected="false">간추린 해설</button>
+<button class="tab" role="tab" data-t="ver" aria-selected="false">성구</button>
+<button class="tab" role="tab" data-t="mem" aria-selected="false">성구 암송</button>
+</div>
+<div class="pane" id="pane"></div>
+
+<div class="fab"><span>A<sup>+</sup></span><span aria-label="듣기"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5a10 10 0 0 1 20 0v5"/><rect x="3" y="17" width="5" height="8" rx="2"/><rect x="20" y="17" width="5" height="8" rx="2"/></svg></span></div>
+
+<nav class="nav">
+<button><svg width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 14c-6-2-9 4-6 8 2 3 6 2 6 2M36 14c6-2 9 4 6 8-2 3-6 2-6 2"/><rect x="12" y="8" width="24" height="26" rx="12"/><circle cx="19" cy="20" r="1.5" fill="currentColor"/><circle cx="29" cy="20" r="1.5" fill="currentColor"/><path d="M21 27q3 3 6 0"/></svg>내 양</button>
+<button class="on"><svg width="40" height="40" viewBox="0 0 40 40" fill="#fff"><path d="M9 4h24a2 2 0 0 1 2 2v24H11a3 3 0 0 0 0 6h24v2H11a5 5 0 0 1-5-5V7a3 3 0 0 1 3-3z"/><path d="M13 11h15M13 17h11" stroke="#000" stroke-width="2.6"/></svg>진리발표</button>
+<button><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M17 3h6v6h-6zM8 14h24v8H8zM17 27h6v8h-6z"/></svg>오해와 진실</button>
+<button><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 18V6h14M30 24V12M6 22v12h15"/><circle cx="25" cy="27" r="8"/><path d="m31 33 6 5"/></svg>교육 자료</button>
+</nav>
+
+<script>
+const V=[
+{r:"창 2:7",t:"하나님이 흙으로 사람을 지으시고 생기를 그 코에 불어 넣으시니 사람이 생령이 된지라"},
+{r:"전 12:7",t:"흙은 여전히 땅으로 돌아가고 신은 그 주신 하나님께로 돌아가기 전에 기억하라"},
+{r:"잠 8:22~30",t:"여호와께서 그 조화의 시작 곧 태초에 일하시기 전에 나를 가지셨으며 만세 전부터, 상고부터, 땅이 생기기 전부터 내가 세움을 입었나니 아직 바다가 생기지 아니하였고 큰 샘들이 있기 전에 내가 이미 났으며 산이 세우심을 입기 전에, 언덕이 생기기 전에 내가 이미 났으니 하나님이 아직 땅도, 들도, 세상 진토의 근원도 짓지 아니하셨을 때에라"},
+{r:"욥 38:1~4",t:"때에 여호와께서 폭풍 가운데로서 욥에게 말씀하여 가라사대 … 내가 땅의 기초를 놓을 때에 네가 어디 있었느냐 네가 깨달아 알았거든 말할지니라"},
+{r:"욥 38:21",t:"… 년수가 많음이니라"},
+{r:"눅 19:10",t:"인자의 온 것은 잃어버린 자를 찾아 구원하려 함이니라"},
+{r:"마 9:13",t:"내가 의인을 부르러 온 것이 아니요 죄인을 부르러 왔노라"},
+{r:"엡 1:7",t:"그(예수님)의 피로 말미암아 구속 곧 죄 사함을 받았으니"},
+{r:"마 26:26~28",t:"저희가 먹을 때에 예수께서 떡을 가지사 축복하시고 떼어 제자들을 주시며 가라사대 받아 먹으라 이것이 내 몸이니라 하시고 또 잔을 가지사 사례하시고 저희에게 주시며 가라사대 너희가 다 이것을 마시라 이것은 죄 사함을 얻게 하려고 많은 사람을 위하여 흘리는바 나의 피 곧 언약의 피니라"},
+{r:"눅 22:20",t:"저녁 먹은 후에 잔도 이와 같이 하여 가라사대 이 잔은 내 피로 세우는 새 언약이니 곧 너희를 위하여 붓는 것이라"},
+{r:"눅 15:7",t:"죄인 하나가 회개하면 하늘에서는 회개할 것 없는 의인 아흔아홉을 인하여 기뻐하는 것보다 더하리라"}];
+const S={tab:"exp",view:"card",order:V.map((_,i)=>i),pos:0,flip:false,rev:false,blank:false,only:false,known:new Set()};
+try{JSON.parse(localStorage.getItem("songuu2")||"[]").forEach(i=>V[i]&&S.known.add(i))}catch(e){}
+const save=()=>{try{localStorage.setItem("songuu2",JSON.stringify([...S.known]))}catch(e){}};
+const $=s=>document.querySelector(s),P=$("#pane");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();window.scrollTo({top:$(".tabs").offsetTop,behavior:"auto"})});
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===S.tab));
+ if(S.tab==="exp")P.innerHTML=`<h2>1-1. 죄 사함의 비밀과 안상홍님</h2><h3>1. 사람의 영혼은 어디서 왔는가?</h3><div class="body">이 시간에는 ‘죄 사함의 비밀과 안상홍님’이라는 주제로 하나님의 말씀을 살펴보겠습니다. 우리가 살고 있는 이 지상세계에서 아무 고통 없이 살아가는 사람은 없을 것입니다. 이 땅의 삶에는 늘 괴로움과 고통이 있습니다. 그렇다면 이러한 삶의 원인은 무엇일까요? 이 문제에 대한 답을 얻기 위해서는 영혼 문제를 이해해야 합니다. 지금부터 성경에 기록된 영혼 문제에 대하여 하나하나 알아봅시다.</div>`;
+ else if(S.tab==="sum")P.innerHTML=`<div class="empty">간추린 해설 내용을 준비 중입니다.</div>`;
+ else if(S.tab==="ver")P.innerHTML=V.map(v=>`<div class="verse"><small>${v.r}</small><p>${esc(v.t)}</p></div>`).join("");
+ else mem();
+}
+function deck(){return S.only?S.order.filter(i=>!S.known.has(i)):S.order}
+function mem(){
+ const sub=`<div class="sub"><button class="chip ${S.view==="card"?"on":""}" id="vc">카드</button><button class="chip ${S.view==="list"?"on":""}" id="vl">목록</button></div>`;
+ const prog=`<div class="bar"><i style="width:${S.known.size/V.length*100}%"></i></div>`;
+ if(S.view==="list"){
+  P.innerHTML=sub+prog+V.map((v,i)=>`<button class="row" data-i="${i}"><b>${v.r}</b><span>${esc(v.t)}</span><em class="${S.known.has(i)?"ok":""}" style="font-style:normal">${S.known.has(i)?"✓":"○"}</em></button>`).join("")+`<button class="btn" id="clr" style="width:100%;margin-top:6px">진행 초기화</button>`;
+  $("#vc").onclick=()=>{S.view="card";render()};
+  P.querySelectorAll(".row").forEach(r=>r.onclick=()=>{S.view="card";S.only=false;S.order=V.map((_,k)=>k);S.pos=+r.dataset.i;S.flip=false;render()});
+  $("#clr").onclick=()=>{S.known.clear();save();render()};return}
+ const d=deck();
+ const ctl=`<div class="ctl"><button class="chip" id="sh">🔀 섞기</button><button class="chip" id="rs">순서대로</button><button class="chip ${S.rev?"on":""}" id="rv">거꾸로</button><button class="chip ${S.blank?"on":""}" id="bl">빈칸</button><button class="chip ${S.only?"on":""}" id="on">모르는 것만</button><span class="cnt">${S.known.size}/${V.length} 암송</span></div>`;
+ const bind=()=>{
+  $("#vl").onclick=()=>{S.view="list";render()};
+  $("#sh").onclick=()=>{const a=S.order.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.order=a;S.pos=0;S.flip=false;render()};
+  $("#rs").onclick=()=>{S.order=V.map((_,i)=>i);S.pos=0;S.flip=false;render()};
+  $("#rv").onclick=()=>{S.rev=!S.rev;S.flip=false;render()};
+  $("#bl").onclick=()=>{S.blank=!S.blank;render()};
+  $("#on").onclick=()=>{S.only=!S.only;S.pos=0;S.flip=false;render()};};
+ if(!d.length){P.innerHTML=sub+prog+ctl+`<div class="empty">모두 암송했습니다 🎉<br><br><button class="btn" id="all">전체 카드 보기</button></div>`;$("#vc").onclick=()=>{};bind();$("#all").onclick=()=>{S.only=false;render()};return}
+ if(S.pos>=d.length)S.pos=0;
+ const i=d[S.pos],v=V[i],h=Math.max(320,Math.min(560,v.t.length*2.2+190));
+ const words=v.t.split(" ").map((w,n)=>(S.blank&&n%3===2&&w!=="…")?`<button class="blank" data-b>${esc(w)}</button>`:esc(w)).join(" ");
+ const front=S.rev?`<div class="ref" style="font-size:1.9rem">${v.r}</div><div class="hint">성구를 떠올려 보세요 · 눌러서 확인</div>`:`<div class="ref">${v.r}</div><div class="hint">성구를 떠올려 보세요 · 눌러서 뒤집기</div>`;
+ const back=S.rev?`<div class="ref">${v.r}</div><div class="txt">${esc(v.t)}</div>`:`<div class="ref">${v.r}</div><div class="txt">${words}</div>${S.blank?'<div class="hint">빈칸을 누르면 단어가 보입니다</div>':""}`;
+ P.innerHTML=sub+prog+ctl+`<div class="scene"><div class="card ${S.flip?"flip":""}" id="cd" role="button" tabindex="0" aria-label="카드 뒤집기" style="height:${h}px"><div class="face">${S.rev?`<div class="txt">${esc(v.t)}</div><div class="hint">이 성구의 출처는? · 눌러서 확인</div>`:front}</div><div class="face back">${back}</div></div></div>
+ <div class="act"><button class="btn no" id="nk">✗ 몰라요</button><button class="btn ok" id="kn">✓ 알아요</button></div>
+ <div class="mv"><button class="btn" id="pv">← 이전</button><span style="color:var(--mut)">${S.pos+1} / ${d.length}</span><button class="btn" id="nx">다음 →</button></div>`;
+ bind();$("#vc").onclick=()=>{};
+ const cd=$("#cd"),tg=()=>{S.flip=!S.flip;cd.classList.toggle("flip")};
+ cd.onclick=e=>{if(e.target.dataset.b!==undefined){e.target.classList.add("open");return}tg()};
+ cd.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}};
+ const go=n=>{const L=deck().length;S.pos=(S.pos+n+L)%L;S.flip=false;render()};
+ $("#nx").onclick=()=>go(1);$("#pv").onclick=()=>go(-1);
+ $("#kn").onclick=()=>{S.known.add(i);save();S.only?(S.flip=false,render()):go(1)};
+ $("#nk").onclick=()=>{S.known.delete(i);save();go(1)};
+}
+render();
+</script>
+</body>
+</html>
